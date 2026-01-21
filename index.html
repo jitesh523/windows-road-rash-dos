@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOS Game Emulator | Play Road Rash in Browser</title>
+    <meta name="description" content="Play classic DOS games like Road Rash directly in your browser using WebAssembly and js-dos emulation.">
+    
+    <!-- js-dos v8 CDN -->
+    <link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
+    <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+    
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                <h1>DOS Emulator</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Play</a>
+                <a href="#" class="nav-link">Games</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="game-container">
+            <!-- Game Info Bar -->
+            <div class="game-info">
+                <div class="game-title">
+                    <h2 id="current-game-title">Loading Game...</h2>
+                    <span class="game-badge">DOS</span>
+                </div>
+                <div class="game-meta">
+                    <span class="meta-item">🕹️ Classic Game</span>
+                    <span class="meta-item">💾 js-dos v8</span>
+                </div>
+            </div>
+
+            <!-- Game Display Area -->
+            <div class="game-wrapper">
+                <div id="dos-container" class="dos-container">
+                    <!-- js-dos will inject the canvas here -->
+                </div>
+                
+                <!-- Loading Overlay -->
+                <div id="loading-overlay" class="loading-overlay">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">Initializing DOS...</p>
+                    <p class="loading-subtext">Loading emulator and game files</p>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="control-section">
+                    <h3 class="control-title">Controls</h3>
+                    <div class="control-buttons">
+                        <button id="btn-fullscreen" class="control-btn" title="Fullscreen">
+                            <span class="btn-icon">⛶</span>
+                            <span class="btn-label">Fullscreen</span>
+                        </button>
+                        <button id="btn-restart" class="control-btn" title="Restart Game">
+                            <span class="btn-icon">↻</span>
+                            <span class="btn-label">Restart</span>
+                        </button>
+                        <button id="btn-screenshot" class="control-btn" title="Take Screenshot">
+                            <span class="btn-icon">📷</span>
+                            <span class="btn-label">Screenshot</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3 class="control-title">Information</h3>
+                    <div class="info-box">
+                        <p><strong>Keyboard:</strong> Use arrow keys to navigate</p>
+                        <p><strong>ESC:</strong> Access in-game menu</p>
+                        <p><strong>F11:</strong> Browser fullscreen</p>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3 class="control-title">Status</h3>
+                    <div class="status-indicators">
+                        <div class="status-item">
+                            <span class="status-dot status-active"></span>
+                            <span>Emulator: <span id="status-emulator">Starting...</span></span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-dot"></span>
+                            <span>Game: <span id="status-game">Loading...</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Powered by <a href="https://js-dos.com" target="_blank" rel="noopener">js-dos v8</a> • WebAssembly DOS Emulation</p>
+            <p class="footer-note">Experience classic DOS games in your modern browser</p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
